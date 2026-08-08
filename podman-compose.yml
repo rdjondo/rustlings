@@ -1,0 +1,16 @@
+services:
+  rustlings:
+    build:
+      context: .
+      dockerfile: Containerfile
+    volumes:
+      - .:/app:Z
+      - cargo-registry:/usr/local/cargo/registry
+    working_dir: /app
+    init: true
+    stdin_open: true
+    tty: true
+    command: sh -c "cargo build && exec ./target/debug/rustlings"
+
+volumes:
+  cargo-registry:
